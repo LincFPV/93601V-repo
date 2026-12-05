@@ -83,6 +83,10 @@ points it here, so it starts with the full picture. Ask it to
 
 Newest entry first. Add a line whenever something changes or gets tested.
 
+- **6 Dec 2026:** Drive-straight assist: `HOLD_MAX` raised from 20 to 40 (the
+  most turn power it can add). In the simulator this only matters when the
+  robot pulls very hard to one side; for a tighter hold in general, raise
+  `HOLD_KP` (3.0 halved the drift with no wobble).
 - **6 Dec 2026:** All autons removed from `TankComp` (routines, selector,
   odometry). Write your own in `myAuton()`; helpers `driveInches`,
   `turnToHeading` and `liftToDegrees` handle the inverted drivetrain. X + Y

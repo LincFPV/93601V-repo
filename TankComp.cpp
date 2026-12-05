@@ -79,7 +79,7 @@ const int DEADBAND = 5;                 // joystick values below this count as 0
 // on; the Right arrow switches it on / off while driving.
 const bool   DRIVE_STRAIGHT_ASSIST = true;
 const double HOLD_KP       = 1.5;   // turn power per degree off course (raise if it still drifts)
-const double HOLD_MAX      = 20;    // most turn power the assist adds, percent
+const double HOLD_MAX      = 40;    // most turn power the assist adds, percent
 const int    HOLD_DELAY_MS = 250;   // wait after you stop turning before holding
 
 // Drive and side toggles are driven by voltage: 100% = 12 V.

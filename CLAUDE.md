@@ -8,8 +8,9 @@ headers are the source of truth for ports.
 ## Files
 
 - Current robot is a tank drive: `TankDrive` (driver only) and `TankComp`
-  (competition: brain-screen auton selector, odometry, 15 s match autons,
-  60 s skills, TEST routine).
+  (competition: driver control, an empty `myAuton()` for the team's own auton
+  with helpers `driveInches` / `turnToHeading` / `liftToDegrees`, and brain
+  screen pictures from the SD card: frame0.png, frame1.png ...).
 - Old code (the X-drive version and the earlier robot, plus the old
   `ROBOT.md` notes) is on the `deprecated` branch, not on `main`.
 - Every program exists as `Name.cpp` and `Name.v5cpp`. The `.v5cpp` is JSON with

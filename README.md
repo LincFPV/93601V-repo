@@ -8,7 +8,7 @@ Code for team 93601V's VEX V5 robot, game: Override (2026-27).
 
 | File | What it is |
 |---|---|
-| `TankComp.v5cpp` | **Flash this for matches and skills.** Driver control plus a brain-screen auton selector, odometry, six 15 second match autons, a 60 second skills auton and a drive test. |
+| `TankComp.v5cpp` | **Flash this for matches and skills.** Driver control, an empty spot for your own auton (`myAuton()`, with `driveInches`, `turnToHeading` and `liftToDegrees` helpers; test it with X + Y off the field), and pictures or short animations on the brain screen from an SD card (`frame0.png`, `frame1.png` ...). |
 | `TankDrive.v5cpp` | Driver control only, for practice. |
 
 The repo folder is also a VEX VS Code project that builds and downloads `TankComp` (see `HANDOFF.md`).

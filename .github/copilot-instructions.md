@@ -6,8 +6,15 @@ Nothing here has been tested on the robot unless a note says so.
 
 ## The current robot (tank drive)
 
-- **`TankDrive.cpp`** (driver only) and **`TankComp.cpp`** (competition: brain-screen
-  auton selector, odometry, six 15 s match autons, a 60 s skills auton, TEST routine).
+- **`TankDrive.cpp`** (driver only) and **`TankComp.cpp`** (competition). TankComp
+  has no autons of its own: the team writes theirs in `myAuton()`, using the
+  helpers `driveInches(in, speed)`, `turnToHeading(deg, speed)` (inertial, 0 =
+  facing at auton start) and `liftToDegrees(deg)`. These apply DRIVE_SIGN /
+  TURN_SIGN, so raw motor commands should not be used for driving. X + Y runs
+  the auton off the field (in a thread, Down stops it).
+- Brain screen (TankComp main loop): plays frame0.png, frame1.png ... from the
+  SD card with `drawImageFromFile` (one file = still picture, FRAME_MS per
+  frame), else shows status text. Only the main loop draws on the brain.
 - Ports: drive left 3 (front) + 11 (back), right 8 (front) + 20 (back, right side
   reversed); inertial 16; lift 1 + 10 (2 x 11W); side toggles left 2, right 9
   (5.5W motors); claw solenoid 3-wire A. The code headers are the source of truth.
@@ -72,6 +79,5 @@ Nothing here has been tested on the robot unless a note says so.
 
 ## Still to do
 
-- Check `DRIVE_SIGN` / `TURN_SIGN` on the robot, then run the TEST routine (X + Y).
-- Measure wheel diameter, claw reach, lift heights (`H_...`), `TOGGLE_FLIP_DEGREES`.
-- Tune the autons one at a time; see the tuning steps at the top of `TankComp.cpp`.
+- Write the auton in `myAuton()` and test it with X + Y. Measure the wheel
+  diameter so `driveInches` is accurate.

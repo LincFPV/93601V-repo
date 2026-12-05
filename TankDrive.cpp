@@ -1,7 +1,7 @@
 /*----------------------------------------------------------------------------*/
 /*                                                                            */
 /*    Team 93601V - Tank drive, driver control only (4 x 11W = 44W)           */
-/*    For matches use TankComp.v5cpp, which also has the autons.              */
+/*    For matches use TankComp.v5cpp (your auton goes in its myAuton()).      */
 /*                                                                            */
 /*    Ports:                                                                  */
 /*      Left drive ........ 3 (front), 11 (back)                              */
@@ -172,11 +172,7 @@ void pre_auton(void) {
 /*                              Autonomous                                   */
 /*---------------------------------------------------------------------------*/
 void autonomous(void) {
-  // Placeholder: drive forward 1 second, then stop.
-  // The real autons are in TankComp.v5cpp.
-  tankDrive(50, 0);
-  wait(1000, msec);
-  stopDrive();
+  // No auton in this practice program: write yours in TankComp, in myAuton().
 }
 
 /*---------------------------------------------------------------------------*/

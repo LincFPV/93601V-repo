@@ -83,6 +83,13 @@ points it here, so it starts with the full picture. Ask it to
 
 Newest entry first. Add a line whenever something changes or gets tested.
 
+- **6 Dec 2026:** All autons removed from `TankComp` (routines, selector,
+  odometry). Write your own in `myAuton()`; helpers `driveInches`,
+  `turnToHeading` and `liftToDegrees` handle the inverted drivetrain. X + Y
+  test-runs it off the field, Down stops it. The brain screen plays
+  frame0.png, frame1.png ... from the SD card (a still picture or a looping
+  animation), or shows status text without one. Driver control unchanged
+  (checked in the simulator). `TankDrive`'s placeholder auton removed too.
 - **28 Nov 2026:** Driver-control lift slowed: 75% speed going up, 50% going
   down (`LIFT_UP_SPEED`, `LIFT_DOWN_SPEED`), using the motors' speed control
   instead of full voltage. Published `TankComp.v5cpp` as the GitHub release
@@ -137,11 +144,10 @@ of each file and in `README.md`.
 
 ### Not done yet
 
-- [ ] None of the auton code has run on the robot. First: check `DRIVE_SIGN` and
-      `TURN_SIGN` (stick forward must drive forward, stick right must turn
-      clockwise), then run the TEST routine (X + Y on the controller). The
-      tuning steps are at the top of `TankComp.cpp`.
-- [ ] Measure and fill in: wheel diameter, claw reach, every lift height
-      (`H_...`), `TOGGLE_FLIP_DEGREES`.
+- [ ] Write the auton in `myAuton()` in `TankComp.cpp` (helpers and examples
+      are right above it) and test it with X + Y on the controller.
+- [ ] Measure the wheel diameter (`WHEEL_DIAMETER`) so `driveInches` is accurate.
+- [ ] Optional: put pictures on a micro SD card for the brain screen
+      (frame0.png, frame1.png ...; 480 x 240 or smaller, under 512 KB each).
 - [ ] Nothing else. Old code (X-drive and the earlier robot) is archived on the
       `deprecated` branch if it's ever needed again.

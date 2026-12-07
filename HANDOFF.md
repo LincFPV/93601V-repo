@@ -83,6 +83,13 @@ points it here, so it starts with the full picture. Ask it to
 
 Newest entry first. Add a line whenever something changes or gets tested.
 
+- **7 Dec 2026:** Down arrow reverses the drive in `TankComp` and `TankDrive`:
+  the back of the robot becomes the front (forward/back swap, and steering
+  swaps with them so turning still goes the way you push). Press again to
+  switch back; one long buzz = reversed, two short = normal, and the
+  controller's second line shows REVERSED. Works on a field too. Down still
+  stops an X + Y test-run without reversing. Checked with a test program
+  (normal, reversed, tank, assist); not tried on the robot yet.
 - **6 Dec 2026:** Drive-straight assist: `HOLD_MAX` raised from 20 to 40 (the
   most turn power it can add). In the simulator this only matters when the
   robot pulls very hard to one side; for a tighter hold in general, raise

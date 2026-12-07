@@ -25,6 +25,13 @@ Nothing here has been tested on the robot unless a note says so.
   L1 claw open, L2 claw close; hold A = both side toggles spin, hold Up = they
   spin the other way. B toggles tank controls (left stick = left side, right
   stick = right side) for practice only; it is forced back to arcade on a field.
+- Down toggles `reversed` in `usercontrol()` (both programs, allowed on a field):
+  the back of the robot becomes the front. Only `forward` is negated before
+  `tankDrive()`; the turn and the assist correction stay as they are, because a
+  right turn is the same clockwise spin whichever end is the front (in tank mode
+  this swaps which stick drives which side). One long buzz = reversed, two short
+  = normal; controller line 2 shows REVERSED. In TankComp, Down also stops an
+  X + Y test-run, and that press does not reverse the drive.
 - Drive-straight assist (driver control, arcade): `straightAssist()` holds the
   heading while the left stick drives and the turn stick is centred, using the
   inertial (`HOLD_KP`, `HOLD_MAX`, `HOLD_DELAY_MS`). The Right arrow flips

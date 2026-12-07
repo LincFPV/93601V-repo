@@ -23,6 +23,8 @@
 /*      A (hold)            = spin both side toggles                          */
 /*      Up arrow (hold)     = spin both side toggles the other way            */
 /*      B                   = arcade / tank controls (not on a field)         */
+/*      Down arrow          = reverse the drive: the back of the robot        */
+/*                            becomes the front (press again to undo)         */
 /*      Driving with the turn stick centred, the inertial keeps the robot     */
 /*      straight (drive-straight assist). Right arrow switches it on / off.   */
 /*                                                                            */
@@ -221,6 +223,9 @@ void usercontrol(void) {
   bool shownTank = true;          // forces the first controller-screen update
   bool rightWasPressed = false;
   bool shownAssist = assistOn;
+  bool reversed = false;          // Down: the back of the robot becomes the front
+  bool downWasPressed = false;
+  bool shownReversed = false;
 
   while (true) {
     // Practice only: B switches between arcade and tank controls. On a field
@@ -241,6 +246,28 @@ void usercontrol(void) {
     }
     rightWasPressed = rightPressed;
 
+    // Down arrow: reverse the drive, so the back of the robot becomes the
+    // front. Only forward/back needs flipping: a right turn is the same
+    // clockwise spin whichever end is the front, so the turn stick still
+    // turns the new front the way you push it. Press again to switch back.
+    // One long buzz = reversed, two short buzzes = normal.
+    bool downPressed = Controller1.ButtonDown.pressing();
+    if (downPressed && !downWasPressed) {
+      reversed = !reversed;
+      holdingHeading = false;
+      Controller1.rumble(reversed ? "-" : "..");
+    }
+    downWasPressed = downPressed;
+
+    if (reversed != shownReversed) {
+      shownReversed = reversed;
+      Controller1.Screen.clearLine(2);
+      if (reversed) {
+        Controller1.Screen.setCursor(2, 1);
+        Controller1.Screen.print("REVERSED");
+      }
+    }
+
     if (tankMode != shownTank || assistOn != shownAssist) {
       shownTank = tankMode;
       shownAssist = assistOn;
@@ -257,12 +284,15 @@ void usercontrol(void) {
       if (left == 0 && right == 0) {
         stopDrive();
       } else {
-        tankDrive((left + right) / 2, (left - right) / 2);
+        double forward = (left + right) / 2;
+        if (reversed) forward = -forward;   // reversed: each stick drives the new side
+        tankDrive(forward, (left - right) / 2);
       }
     } else {
       // Arcade: left stick up/down drives, right stick left/right turns.
       // straightAssist() stops the robot drifting while the turn stick is centred.
       double forward = applyDeadband(Controller1.Axis3.position());
+      if (reversed) forward = -forward;
       double turn    = straightAssist(forward, applyDeadband(Controller1.Axis1.position()));
       if (forward == 0 && turn == 0) {
         stopDrive();
